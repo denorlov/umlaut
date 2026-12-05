@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/battle_scene.gd" id="1_battle"]
+[ext_resource type="Script" path="res://scripts/fsm/match_state_machine.gd" id="2_fsm"]
+[ext_resource type="Script" path="res://scripts/controllers/local_player_actor.gd" id="3_player_actor"]
+[ext_resource type="Script" path="res://scripts/controllers/ai_actor.gd" id="4_ai_actor"]
+[ext_resource type="PackedScene" path="res://scenes/battle/BattlefieldWorld.tscn" id="5_world"]
+[ext_resource type="PackedScene" path="res://scenes/battle/BattleCamera.tscn" id="6_camera"]
+[ext_resource type="Script" path="res://scripts/controllers/aim_input_controller.gd" id="7_aim_input"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BattleHUD.tscn" id="8_hud"]
+
+[node name="BattleScene" type="Node"]
+script = ExtResource("1_battle")
+
+[node name="MatchStateMachine" type="Node" parent="."]
+script = ExtResource("2_fsm")
+
+[node name="PlayerActor" type="Node" parent="."]
+script = ExtResource("3_player_actor")
+
+[node name="EnemyActor" type="Node" parent="."]
+script = ExtResource("4_ai_actor")
+
+[node name="World2D" parent="." instance=ExtResource("5_world")]
+
+[node name="BattleCamera" parent="." instance=ExtResource("6_camera")]
+
+[node name="AimInputController" type="Node" parent="."]
+script = ExtResource("7_aim_input")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="SafeAreaContainer" type="MarginContainer" parent="UILayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BattleHUD" parent="UILayer/SafeAreaContainer" instance=ExtResource("8_hud")]
+layout_mode = 2

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/soldier_unit.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_default"]
+radius = 14.0
+height = 38.0
+
+[node name="SoldierUnit" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="HurtboxArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxArea"]
+position = Vector2(0, -19)
+shape = SubResource("CapsuleShape2D_default")
+
+[node name="MuzzleAnchor" type="Marker2D" parent="."]
+position = Vector2(20, -24)
+
+[node name="ArmorAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -17)
+
+[node name="ShieldAnchor" type="Marker2D" parent="."]
+position = Vector2(10, -20)

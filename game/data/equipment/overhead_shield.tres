@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"overhead_shield"
+display_name = "Overhead Shield"
+cost_battle_gold = 35
+slot_type = 1
+protected_directions = 2
+damage_reduction_pct = 0.75
+shield_durability_hp = 160.0
+aoe_damage_multiplier = 0.95
+overlay_tint = Color(0.55, 0.72, 0.88, 1)

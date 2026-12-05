@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"assassin"
+display_name = "Assassins"
+role = 2
+formation_column_priority = 3
+base_hp = 85.0
+base_damage = 36.0
+crit_chance = 0.12
+crit_multiplier = 2.0
+unit_counts_by_rarity = Vector3i(2, 4, 6)
+cooldown_turns = 3
+move_distance_px = 0.0
+accuracy_spread_deg = 0.0
+passive_id = &""
+unit_color = Color(0.56, 0.3, 0.78, 1)
+soldier_radius_px = 13.0
+soldier_height_px = 36.0

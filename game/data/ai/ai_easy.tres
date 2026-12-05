@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AIDifficultyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ai_difficulty_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ai_easy"
+display_name = "Easy"
+angle_error_deg_stddev = 9.0
+power_error_pct_stddev = 0.18
+draft_strategy_weight = 0.2
+shop_counter_accuracy = 0.25

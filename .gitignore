@@ -1,0 +1,23 @@
+# Godot 4
+game/.godot/
+.godot/
+
+# Builds & exports
+builds/
+*.apk
+*.aab
+*.zip
+*.pck
+
+# JetBrains Rider / IDEA
+.idea/
+*.sln.iml
+*.user
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+*.swp

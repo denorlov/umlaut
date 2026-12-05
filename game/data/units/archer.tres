@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/projectiles/arrow_profile.tres" id="2_proj"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"archer"
+display_name = "Archers"
+role = 0
+formation_column_priority = 0
+base_hp = 65.0
+base_damage = 18.0
+crit_chance = 0.03
+crit_multiplier = 2.0
+unit_counts_by_rarity = Vector3i(3, 6, 9)
+cooldown_turns = 1
+move_distance_px = 0.0
+accuracy_spread_deg = 2.2
+projectile_profile = ExtResource("2_proj")
+passive_id = &""
+unit_color = Color(0.24, 0.58, 0.96, 1)
+soldier_radius_px = 13.0
+soldier_height_px = 36.0

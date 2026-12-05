@@ -1,0 +1,123 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/battlefield_world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scenes/battle/aim_visuals.gd" id="2_aim"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Formation.tscn" id="3_formation"]
+[ext_resource type="Resource" path="res://data/units/archer.tres" id="4_archer"]
+[ext_resource type="Resource" path="res://data/units/knight.tres" id="5_knight"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(5600, 320)
+
+[node name="BattlefieldWorld" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.05)
+
+[node name="SkyRect" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = -2000.0
+offset_top = -1200.0
+offset_right = 4600.0
+offset_bottom = 1200.0
+mouse_filter = 2
+color = Color(0.46, 0.72, 0.94, 1)
+
+[node name="SunGlow" type="Polygon2D" parent="ParallaxBackground/SkyLayer"]
+position = Vector2(1280, 220)
+color = Color(1, 0.96, 0.8, 0.55)
+polygon = PackedVector2Array(-90, 0, -64, -64, 0, -90, 64, -64, 90, 0, 64, 64, 0, 90, -64, 64)
+
+[node name="MountainsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.12)
+
+[node name="MountainsPolygon" type="Polygon2D" parent="ParallaxBackground/MountainsLayer"]
+color = Color(0.35, 0.49, 0.65, 1)
+polygon = PackedVector2Array(-1800, 960, -1800, 610, -1200, 420, -700, 560, -150, 340, 420, 520, 980, 310, 1520, 540, 2120, 360, 2740, 560, 3380, 380, 4200, 590, 4200, 960)
+
+[node name="HillsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.55, 0.25)
+
+[node name="HillsPolygon" type="Polygon2D" parent="ParallaxBackground/HillsLayer"]
+color = Color(0.28, 0.54, 0.36, 1)
+polygon = PackedVector2Array(-1800, 960, -1800, 690, -1100, 580, -400, 670, 250, 560, 920, 670, 1620, 570, 2320, 680, 3050, 575, 4200, 690, 4200, 960)
+
+[node name="ForegroundParallax" type="ParallaxBackground" parent="."]
+layer = 1
+
+[node name="ForegroundGrassLayer" type="ParallaxLayer" parent="ForegroundParallax"]
+motion_scale = Vector2(1.2, 1.0)
+
+[node name="ForegroundStrip" type="ColorRect" parent="ForegroundParallax/ForegroundGrassLayer"]
+offset_left = -1800.0
+offset_top = 955.0
+offset_right = 4400.0
+offset_bottom = 1280.0
+mouse_filter = 2
+color = Color(0.14, 0.29, 0.16, 1)
+
+[node name="GroundVisuals" type="Node2D" parent="."]
+
+[node name="TurfTop" type="ColorRect" parent="GroundVisuals"]
+offset_left = -1600.0
+offset_top = 820.0
+offset_right = 4000.0
+offset_bottom = 842.0
+mouse_filter = 2
+color = Color(0.32, 0.68, 0.28, 1)
+
+[node name="SoilBody" type="ColorRect" parent="GroundVisuals"]
+offset_left = -1600.0
+offset_top = 842.0
+offset_right = 4000.0
+offset_bottom = 1260.0
+mouse_filter = 2
+color = Color(0.29, 0.22, 0.16, 1)
+
+[node name="GroundPlane" type="StaticBody2D" parent="."]
+position = Vector2(1200, 980)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundPlane"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="PlayerArmyRoot" type="Node2D" parent="."]
+
+[node name="PlayerArchers" parent="PlayerArmyRoot" instance=ExtResource("3_formation")]
+position = Vector2(360, 820)
+formation_id = &"player_archer"
+side = 0
+facing_x = 1
+unit_data = ExtResource("4_archer")
+soldier_count = 6
+
+[node name="EnemyArmyRoot" type="Node2D" parent="."]
+
+[node name="TargetFront" parent="EnemyArmyRoot" instance=ExtResource("3_formation")]
+position = Vector2(1460, 820)
+formation_id = &"target_front"
+side = 1
+facing_x = -1
+unit_data = ExtResource("5_knight")
+soldier_count = 6
+is_sandbox_target = true
+
+[node name="TargetBack" parent="EnemyArmyRoot" instance=ExtResource("3_formation")]
+position = Vector2(1940, 820)
+formation_id = &"target_back"
+side = 1
+facing_x = -1
+unit_data = ExtResource("4_archer")
+soldier_count = 6
+is_sandbox_target = true
+
+[node name="ProjectilePool" type="Node2D" parent="."]
+
+[node name="VFXPool" type="Node2D" parent="."]
+
+[node name="AimVisuals" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("2_aim")

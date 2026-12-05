@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/equipment_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"shield"
+display_name = "Shield"
+cost_battle_gold = 25
+slot_type = 1
+protected_directions = 1
+damage_reduction_pct = 0.55
+shield_durability_hp = 120.0
+aoe_damage_multiplier = 0.9
+overlay_tint = Color(0.72, 0.52, 0.3, 1)

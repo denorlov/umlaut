@@ -1,0 +1,91 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/battle_hud.gd" id="1_script"]
+
+[node name="BattleHUD" type="Control"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 92.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="LeftPanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="UnitButtons" type="HBoxContainer" parent="TopBar/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ModeLabel" type="Label" parent="TopBar/LeftPanel/UnitButtons"]
+layout_mode = 2
+text = " Stage 1 Sandbox: "
+
+[node name="ArcherButton" type="Button" parent="TopBar/LeftPanel/UnitButtons"]
+layout_mode = 2
+text = "Archers"
+
+[node name="DwarfButton" type="Button" parent="TopBar/LeftPanel/UnitButtons"]
+layout_mode = 2
+text = "Dwarfs"
+
+[node name="TrollButton" type="Button" parent="TopBar/LeftPanel/UnitButtons"]
+layout_mode = 2
+text = "Trolls"
+
+[node name="CenterPanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/CenterPanel"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="TopBar/CenterPanel/VBox"]
+layout_mode = 2
+text = "ACTION_DECISION  |  Cam: FOCUS_ACTIVE_ARMY"
+horizontal_alignment = 1
+
+[node name="TelemetryLabel" type="Label" parent="TopBar/CenterPanel/VBox"]
+layout_mode = 2
+text = "Drag back anywhere to aim & shoot"
+horizontal_alignment = 1
+
+[node name="RightPanel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="TopBar/RightPanel"]
+layout_mode = 2
+text = "Reset Targets"
+
+[node name="BottomBar" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HintPanel" type="PanelContainer" parent="BottomBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="BottomBar/HintPanel"]
+layout_mode = 2
+text = "Pull back opposite to shot direction. Return inside circle to cancel."
+horizontal_alignment = 1

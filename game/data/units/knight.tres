@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"knight"
+display_name = "Knights"
+role = 1
+formation_column_priority = 4
+base_hp = 160.0
+base_damage = 28.0
+crit_chance = 0.03
+crit_multiplier = 2.0
+unit_counts_by_rarity = Vector3i(2, 4, 6)
+cooldown_turns = 0
+move_distance_px = 140.0
+accuracy_spread_deg = 0.0
+passive_id = &""
+unit_color = Color(0.32, 0.44, 0.78, 1)
+soldier_radius_px = 15.0
+soldier_height_px = 40.0
